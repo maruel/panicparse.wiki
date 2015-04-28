@@ -1,0 +1,93 @@
+panic: Blew up
+
+goroutine 10 [running]:
+testing.func·006()
+        /golang/src/testing/testing.go:441 +0x249
+github.com/luci/luci-go/client/archiver.PushDirectory(0x7f2e41c610f8, 0xc20801f5f0, 0xc20800ba80, 0x16, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, ...)
+        /gopath/src/github.com/luci/luci-go/client/archiver/meta.go:103 +0x74c
+github.com/luci/luci-go/client/archiver.TestArchiverDirectory(0xc208062000)
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver_test.go:66 +0x5a5
+testing.tRunner(0xc208062000, 0xa166f0)
+        /golang/src/testing/testing.go:447 +0x134
+created by testing.RunTests
+        /golang/src/testing/testing.go:555 +0xd4e
+
+goroutine 1 [chan receive]:
+testing.RunTests(0x8f27a0, 0xa166c0, 0x3, 0x3, 0x1)
+        /golang/src/testing/testing.go:576 +0x6ad
+testing.(*M).Run(0xc20804e370, 0xa21bc0)
+        /golang/src/testing/testing.go:485 +0xe1
+main.main()
+        github.com/luci/luci-go/client/archiver/_test/_testmain.go:56 +0x28d
+
+goroutine 5 [syscall]:
+os/signal.loop()
+        /golang/src/os/signal/signal_unix.go:21 +0x2d
+created by os/signal.init·1
+        /golang/src/os/signal/signal_unix.go:27 +0x43
+
+goroutine 35 [runnable]:
+net/http.(*Server).Serve(0xc208050fc0, 0x7f2e41c62368, 0xc2084261e0, 0xf, 0xc20800b9e0)
+        /golang/src/net/http/server.go:1724
+created by net/http/httptest.(*Server).Start
+        /golang/src/net/http/httptest/server.go:109 +0x4d7
+
+goroutine 11 [chan receive]:
+testing.func·007()
+        /golang/src/testing/testing.go:559 +0x96
+created by testing.RunTests
+        /golang/src/testing/testing.go:560 +0xec9
+
+goroutine 12 [chan receive]:
+github.com/luci/luci-go/client/archiver.(*archiver).hashLoop(0xc20801e000)
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:246 +0x1b8
+github.com/luci/luci-go/client/archiver.func·001()
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:106 +0x87
+created by github.com/luci/luci-go/client/archiver.New
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:107 +0x38c
+
+goroutine 13 [select]:
+github.com/luci/luci-go/client/archiver.(*archiver).containsLoop(0xc20801e000)
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:308 +0x7af
+github.com/luci/luci-go/client/archiver.func·002()
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:112 +0x87
+created by github.com/luci/luci-go/client/archiver.New
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:113 +0x43b
+
+goroutine 14 [chan receive]:
+github.com/luci/luci-go/client/archiver.(*archiver).uploadLoop(0xc20801e000)
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:357 +0x172
+github.com/luci/luci-go/client/archiver.func·003()
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:118 +0x87
+created by github.com/luci/luci-go/client/archiver.New
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:119 +0x4ea
+
+goroutine 29 [chan send]:
+github.com/luci/luci-go/client/isolatedclient.func·001()
+        /gopath/src/github.com/luci/luci-go/client/isolatedclient/isolatedclient.go:119 +0x194
+created by github.com/luci/luci-go/client/isolatedclient.(*isolateServer).doPush
+        /gopath/src/github.com/luci/luci-go/client/isolatedclient/isolatedclient.go:120 +0x385
+
+goroutine 37 [runnable]:
+github.com/luci/luci-go/client/archiver.func·002()
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:110
+created by github.com/luci/luci-go/client/archiver.New
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:113 +0x43b
+
+goroutine 36 [runnable]:
+github.com/luci/luci-go/client/archiver.func·001()
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:104
+created by github.com/luci/luci-go/client/archiver.New
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:107 +0x38c
+
+goroutine 30 [chan send]:
+github.com/luci/luci-go/client/isolatedclient.func·001()
+        /gopath/src/github.com/luci/luci-go/client/isolatedclient/isolatedclient.go:119 +0x194
+created by github.com/luci/luci-go/client/isolatedclient.(*isolateServer).doPush
+        /gopath/src/github.com/luci/luci-go/client/isolatedclient/isolatedclient.go:120 +0x385
+
+goroutine 38 [runnable]:
+github.com/luci/luci-go/client/archiver.func·003()
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:116
+created by github.com/luci/luci-go/client/archiver.New
+        /gopath/src/github.com/luci/luci-go/client/archiver/archiver.go:119 +0x4ea
